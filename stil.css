@@ -1970,38 +1970,67 @@ select:focus-visible {
     }
 
 }
-/* BİSİKLET İSTASYONLARI FOTOĞRAFLI BAŞLIK */
+/* BİSİKLET İSTASYONLARI FOTOĞRAFLI ARKA PLAN */
 
-.station-photo-section .section-heading {
+.station-photo-section {
+
     position: relative;
 
     overflow: hidden;
 
-    padding: 35px;
-
-    min-height: 180px;
-
-    border-radius: 17px;
-
     background:
         linear-gradient(
-            90deg,
-            rgba(20, 65, 75, 0.88) 0%,
-            rgba(20, 65, 75, 0.65) 55%,
-            rgba(20, 65, 75, 0.20) 100%
+            rgba(12, 65, 75, 0.78),
+            rgba(12, 65, 75, 0.72)
         ),
         url("resimler/istasyon.png") center / cover no-repeat;
 
+    border: none;
+
     color: white;
+
 }
+
+
+/* İstasyon bölümünün başlığı */
 
 .station-photo-section .section-heading h2,
 .station-photo-section .section-heading p,
 .station-photo-section .section-heading .section-overline {
+
     color: white;
+
 }
 
+
+/* Başlıktaki bisiklet simgesi */
+
 .station-photo-section .section-decoration {
+
     font-size: 42px;
+
     opacity: 1;
+
+}
+
+
+/* İstasyon kartları */
+
+.station-photo-section .customer-station {
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+}
+
+
+/* Kartların üzerine gelindiğinde */
+
+.station-photo-section .customer-station:hover {
+
+    background: white;
+
+    transform: translateY(-4px);
+
 }

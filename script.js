@@ -1128,10 +1128,26 @@ function butonlariHazirla() {
 
 
 /* 21. SİSTEMİ BAŞLATMA */
+/* 21. SİSTEMİ BAŞLATMA */
 
 verileriYukle();
 
 istasyonlariHazirla();
+
+butonlariHazirla();
+
+menuBaglantilariniHazirla();
+
+render();
+
+
+/* 22. AKTİF KİRALAMALARI 15 SANİYEDE BİR GÜNCELLE */
+
+setInterval(() => {
+
+    renderAktif();
+
+}, 15000);
 
 butonlariHazirla();
 
