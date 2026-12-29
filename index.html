@@ -33,7 +33,16 @@
                 <span>İstasyonlu bisiklet kiralama</span>
             </div>
         </a>
+<div class="sidebar-label">GÖRÜNÜMLER</div>
 
+<nav class="navigation">
+
+    <a href="#musteri" class="nav-item">
+        <span>👤</span>
+        Müşteri Görünümü
+    </a>
+
+</nav>
         <div class="sidebar-label">YÖNETİM</div>
 
         <nav class="navigation">
@@ -96,6 +105,7 @@
 
     <!-- ANA İÇERİK -->
     <main class="main-content" id="dashboard">
+        <div id="yonetimGorunumu"></div>
 
         <!-- ÜST BAŞLIK -->
         <header class="topbar">
@@ -610,7 +620,107 @@
                 Kent Bisiklet Yönetim Sistemi · Belediye Bisiklet Birimi
             </span>
 
-        </footer>
+        </footer></div>
+
+<!-- MÜŞTERİ GÖRÜNÜMÜ -->
+<section id="musteriGorunumu" class="customer-view" hidden>
+
+    <header class="customer-header">
+        <div>
+            <span class="breadcrumb">MÜŞTERİ ALANI</span>
+            <h1>Merhaba! ☀️</h1>
+            <p>Şehrin tadını özgürce pedallayarak çıkar.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Sistem aktif
+        </div>
+    </header>
+
+    <section class="customer-hero">
+        <span>🌴 KENT BİSİKLET</span>
+        <h2>Şehrin ritmini<br><em>pedallarla yakala.</em></h2>
+        <p>
+            Sana en yakın istasyonu bul, bisikletini seç
+            ve sahil boyunca özgürce yol al.
+        </p>
+    </section>
+
+    <section class="customer-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-overline">ŞEHİR GENELİ</span>
+                <h2>Bisiklet istasyonları</h2>
+                <p>İstasyonlardaki güncel boş bisiklet sayıları.</p>
+            </div>
+        </div>
+
+        <div id="musteriIstasyonlari" class="customer-stations"></div>
+    </section>
+
+    <section class="customer-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-overline">KART BİLGİLERİ</span>
+                <h2>Bakiye sorgulama</h2>
+                <p>Kart numaranı girerek bakiyeni görüntüleyebilirsin.</p>
+            </div>
+        </div>
+
+        <div class="balance-search">
+            <label for="musteriKart">Bisiklet kartı numarası</label>
+
+            <input
+                type="text"
+                id="musteriKart"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="Kart numaranı gir"
+            >
+
+            <button type="button" id="musteriSorgula" class="primary-button">
+                Bakiyemi sorgula →
+            </button>
+
+            <div id="musteriBakiyeSonuc" role="status" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="customer-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-overline">ÜCRETLENDİRME</span>
+                <h2>Kiralama tarifesi</h2>
+                <p>Yolculuğunun ücretini önceden öğren.</p>
+            </div>
+        </div>
+
+        <div class="tariff-cards">
+            <div class="tariff-item">
+                <span>İlk 30 dakika</span>
+                <strong>15 TL</strong>
+            </div>
+
+            <div class="tariff-item">
+                <span>Sonraki her 15 dakika</span>
+                <strong>7 TL</strong>
+            </div>
+
+            <div class="tariff-item highlight">
+                <span>Minimum kart bakiyesi</span>
+                <strong>20 TL</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">🌊 KENT BİSİKLET</div>
+        <p>Daha temiz bir şehir, daha özgür bir yolculuk.</p>
+        <span>Kent Bisiklet · Belediye Bisiklet Birimi</span>
+    </footer>
+
+</section>
 
     </main>
 

@@ -807,6 +807,97 @@ function render() {
     renderKartlar();
     renderIstasyonlar();
     renderHarita();
+    renderMusteriIstasyonlari();
+}/* 13.1 MÜŞTERİ İSTASYONLARINI GÖSTERME */
+
+function renderMusteriIstasyonlari() {
+
+    const alan = $("musteriIstasyonlari");
+
+    if (!alan) return;
+
+    alan.replaceChildren();
+
+    for (let i = 1; i <= ISTASYON_SAYISI; i++) {
+
+        const kutu = document.createElement("div");
+        kutu.className = "customer-station";
+
+        const baslik = document.createElement("span");
+        baslik.textContent = "📍 İstasyon " + i;
+
+        const sayi = document.createElement("strong");
+        sayi.textContent = S.ist[i];
+
+        const aciklama = document.createElement("small");
+        aciklama.textContent = "Boş bisiklet";
+
+        kutu.appendChild(baslik);
+        kutu.appendChild(sayi);
+        kutu.appendChild(aciklama);
+
+        alan.appendChild(kutu);
+    }
+}
+
+
+/* 13.2 MÜŞTERİ BAKİYE SORGULAMA */
+
+function musteriBakiyeSorgula() {
+
+    const kart = $("musteriKart").value.trim();
+
+    const sonuc = $("musteriBakiyeSonuc");
+
+    sonuc.className = "";
+
+    if (!kartVar(kart)) {
+
+        sonuc.textContent = "Bu kart numarası sistemde bulunamadı.";
+        sonuc.className = "error";
+
+        return;
+    }
+
+    const bakiye = S.kartlar[kart];
+    const borc = S.borc[kart] || 0;
+
+    sonuc.className = "success";
+
+    sonuc.textContent =
+        "Kart bakiyesi: " + para(bakiye) +
+        " | Kart borcu: " + para(borc) +
+        (S.aktif[kart]
+            ? " | Bisikletiniz şu anda kullanımda."
+            : " | Kartınızda aktif kiralama bulunmuyor.");
+}
+
+
+/* 13.3 GÖRÜNÜMLER ARASI GEÇİŞ */
+
+function musteriGorunumunuAc() {
+
+    $("yonetimGorunumu").hidden = true;
+    $("musteriGorunumu").hidden = false;
+
+    renderMusteriIstasyonlari();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function yonetimGorunumunuAc() {
+
+    $("musteriGorunumu").hidden = true;
+    $("yonetimGorunumu").hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
@@ -847,7 +938,35 @@ $("b2").addEventListener("click", teslim);
 $("b3").addEventListener("click", yukle);
 
 $("b4").addEventListener("click", yeniKart);
+/* 15.1 MÜŞTERİ EKRANI BUTONLARI */
 
+$("musteriSorgula").addEventListener(
+    "click",
+    musteriBakiyeSorgula
+);
+
+
+/* 15.2 SOL MENÜDEN GÖRÜNÜM DEĞİŞTİRME */
+
+document.querySelectorAll(".navigation a").forEach(link => {
+
+    link.addEventListener("click", function (event) {
+
+        if (this.getAttribute("href") === "#musteri") {
+
+            event.preventDefault();
+
+            musteriGorunumunuAc();
+
+        } else {
+
+            yonetimGorunumunuAc();
+
+        }
+
+    });
+
+});
 
 /* 16. SİSTEMİ BAŞLATMA */
 
