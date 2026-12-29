@@ -376,12 +376,13 @@ button {
     border-radius: 25px;
 
     background:
-        linear-gradient(
-            105deg,
-            #D9EFEB 0%,
-            #BDE3E2 55%,
-            #83C8CC 100%
-        );
+    linear-gradient(
+        90deg,
+        rgba(244, 248, 241, 0.90) 0%,
+        rgba(244, 248, 241, 0.68) 48%,
+        rgba(244, 248, 241, 0.15) 100%
+    ),
+    url("resimler/sahil.png") center / cover no-repeat;
 
     display: flex;
     align-items: center;
