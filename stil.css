@@ -1485,38 +1485,35 @@ tbody tr:hover {
 
 .customer-hero {
     position: relative;
-
     overflow: hidden;
 
-    padding: 45px;
+    padding: 55px 45px;
+    min-height: 300px;
 
     border-radius: 25px;
 
     background:
         linear-gradient(
-            110deg,
-            rgba(217,239,235,.96),
-            rgba(131,200,204,.92)
-        );
+            90deg,
+            rgba(217, 239, 235, 0.96) 0%,
+            rgba(217, 239, 235, 0.82) 50%,
+            rgba(217, 239, 235, 0.20) 100%
+        ),
+        url("resimler/musteri-sahil.png") center / cover no-repeat;
 
     color: var(--ocean);
 }
 
 .customer-hero > span {
     font-size: 11px;
-
     font-weight: 800;
-
     letter-spacing: 2px;
 }
 
 .customer-hero h2 {
     font-family: var(--font-baslik);
-
     font-size: clamp(30px, 5vw, 48px);
-
     line-height: 1.15;
-
     margin: 20px 0 12px;
 }
 
@@ -1526,11 +1523,8 @@ tbody tr:hover {
 
 .customer-hero p {
     max-width: 480px;
-
     line-height: 1.7;
-
     color: #426D70;
-
     font-size: 13px;
 }
 
@@ -1566,6 +1560,12 @@ tbody tr:hover {
     min-width: 0;
 
     transition: .2s;
+}.customer-station img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
 }
 
 .customer-station:hover {
@@ -1969,4 +1969,39 @@ select:focus-visible {
         transition-duration: 0.01ms !important;
     }
 
+}
+/* BİSİKLET İSTASYONLARI FOTOĞRAFLI BAŞLIK */
+
+.station-photo-section .section-heading {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 35px;
+
+    min-height: 180px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 65, 75, 0.88) 0%,
+            rgba(20, 65, 75, 0.65) 55%,
+            rgba(20, 65, 75, 0.20) 100%
+        ),
+        url("resimler/istasyon.jpg") center / cover no-repeat;
+
+    color: white;
+}
+
+.station-photo-section .section-heading h2,
+.station-photo-section .section-heading p,
+.station-photo-section .section-heading .section-overline {
+    color: white;
+}
+
+.station-photo-section .section-decoration {
+    font-size: 42px;
+    opacity: 1;
 }
