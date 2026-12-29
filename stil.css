@@ -1409,3 +1409,254 @@ select:focus-visible {
     }
 
 }
+/* BİSİKLET KONUM HARİTASI */
+
+.map-section {
+    background: white;
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(40, 80, 80, .05);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    color: var(--ocean);
+    margin: 6px 0;
+}
+
+.section-heading p {
+    color: #789092;
+    font-size: 13px;
+}
+
+.eyebrow {
+    color: var(--sea-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.map-total {
+    background: #E8F5F2;
+    padding: 12px 18px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.map-total span,
+.map-total strong {
+    display: block;
+}
+
+.map-total span {
+    color: #668482;
+    font-size: 11px;
+}
+
+.map-total strong {
+    color: var(--ocean);
+    font-size: 23px;
+}
+
+.bike-map {
+    position: relative;
+    height: 440px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #B9E0DF;
+}
+
+/* Deniz */
+
+.map-water {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            160deg,
+            transparent 0 35px,
+            rgba(255,255,255,.12) 36px 38px
+        );
+}
+
+/* Kara alanı */
+
+.map-land {
+    position: absolute;
+    width: 85%;
+    height: 130%;
+    left: 22%;
+    top: -15%;
+    background: #E8E5CE;
+    border-radius: 48% 0 0 42%;
+    transform: rotate(-8deg);
+}
+
+/* Bisiklet yolları */
+
+.map-road {
+    position: absolute;
+    height: 7px;
+    background: #FFFFFF;
+    border: 2px dashed #D2B98B;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.road-one {
+    width: 85%;
+    left: 18%;
+    top: 35%;
+    transform: rotate(-12deg);
+}
+
+.road-two {
+    width: 75%;
+    left: 25%;
+    top: 65%;
+    transform: rotate(13deg);
+}
+
+.road-three {
+    width: 65%;
+    left: 42%;
+    top: 48%;
+    transform: rotate(75deg);
+}
+
+.map-label {
+    position: absolute;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sea-label {
+    left: 5%;
+    top: 45%;
+    color: #397F87;
+}
+
+.city-label {
+    right: 10%;
+    bottom: 10%;
+    color: #9D9474;
+}
+
+/* Harita işaretleri */
+
+#haritaNoktalari {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 2px solid var(--sea-dark);
+    border-radius: 14px;
+    padding: 9px 12px;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(35, 90, 90, .18);
+}
+
+.map-marker span {
+    display: block;
+    color: #718889;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.map-marker strong {
+    display: block;
+    color: var(--ocean);
+    font-size: 16px;
+    margin-top: 3px;
+}
+
+.map-marker::after {
+    content: "🚲";
+    display: block;
+    font-size: 17px;
+    margin-top: 3px;
+}
+
+.map-legend {
+    position: absolute;
+    z-index: 4;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: rgba(255,255,255,.9);
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #587477;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--sea-dark);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.legend-road {
+    display: inline-block;
+    width: 18px;
+    border-top: 3px dashed #D2B98B;
+    margin-right: 5px;
+}
+
+.map-information {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    color: #789092;
+    font-size: 11px;
+}
+
+.map-information strong {
+    color: var(--sea-dark);
+}
+
+@media (max-width: 600px) {
+    .map-section {
+        padding: 17px;
+    }
+
+    .bike-map {
+        height: 380px;
+    }
+
+    .map-marker {
+        min-width: 76px;
+        padding: 7px;
+    }
+
+    .map-marker span {
+        font-size: 9px;
+    }
+
+    .map-marker strong {
+        font-size: 13px;
+    }
+}

@@ -803,13 +803,10 @@ function renderIstasyonlar() {
 /* 13. TÜM EKRANI GÜNCELLEME */
 
 function render() {
-
     renderAktif();
-
     renderKartlar();
-
     renderIstasyonlar();
-
+    renderHarita();
 }
 
 
@@ -868,3 +865,41 @@ setInterval(() => {
     renderAktif();
 
 }, 15000);
+function renderHarita() {
+
+    const alan = document.getElementById("haritaNoktalari");
+
+    if (!alan) return;
+
+    alan.innerHTML = "";
+
+    // Haritadaki istasyonların konumları
+    const konumlar = [
+        { id: 1, x: 30, y: 20 },
+        { id: 2, x: 55, y: 17 },
+        { id: 3, x: 78, y: 30 },
+        { id: 4, x: 42, y: 42 },
+        { id: 5, x: 68, y: 53 },
+        { id: 6, x: 88, y: 65 },
+        { id: 7, x: 35, y: 75 },
+        { id: 8, x: 65, y: 83 }
+    ];
+
+    konumlar.forEach(konum => {
+
+        const nokta = document.createElement("div");
+
+        nokta.className = "map-marker";
+
+        nokta.style.left = konum.x + "%";
+        nokta.style.top = konum.y + "%";
+
+        nokta.innerHTML = `
+            <span>İstasyon ${konum.id}</span>
+            <strong>${S.ist[konum.id] ?? 0} bisiklet</strong>
+        `;
+
+        alan.appendChild(nokta);
+
+    });
+}
