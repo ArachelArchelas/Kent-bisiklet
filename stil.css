@@ -1,12 +1,14 @@
 
 /* =========================================
-   Kent Bisiklet Yönetim Sistemi
-   Coastal Design System
+   KENT BİSİKLET YÖNETİM SİSTEMİ
+   COASTAL DESIGN SYSTEM
 ========================================= */
 
-/* 1. RENK PALETİ */
+
+/* 1. RENK PALETİ VE FONTLAR */
 
 :root {
+
     --sand: #F3E9D5;
     --sand-light: #FBF8F0;
     --sand-dark: #E6D5B7;
@@ -34,6 +36,10 @@
     --danger-bg: #FBE9E5;
 
     --shadow: 0 12px 35px rgba(34, 76, 78, 0.08);
+
+    --font-baslik: 'Playfair Display', serif;
+    --font-metin: 'DM Sans', sans-serif;
+
 }
 
 
@@ -61,9 +67,10 @@ body {
 
     color: var(--text);
 
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-metin);
 
     line-height: 1.6;
+
     min-height: 100vh;
 }
 
@@ -80,6 +87,10 @@ select {
 
 button {
     cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 
@@ -128,7 +139,6 @@ button {
     border-radius: 15px;
 
     background: var(--sun);
-
     color: var(--ocean);
 
     display: grid;
@@ -190,7 +200,6 @@ button {
 
 .nav-item span {
     width: 22px;
-
     text-align: center;
     font-size: 17px;
 }
@@ -318,7 +327,7 @@ button {
 }
 
 .topbar h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: 30px;
 
@@ -376,13 +385,13 @@ button {
     border-radius: 25px;
 
     background:
-    linear-gradient(
-        90deg,
-        rgba(244, 248, 241, 0.90) 0%,
-        rgba(244, 248, 241, 0.68) 48%,
-        rgba(244, 248, 241, 0.15) 100%
-    ),
-    url("resimler/sahil.png") center / cover no-repeat;
+        linear-gradient(
+            90deg,
+            rgba(244, 248, 241, 0.90) 0%,
+            rgba(244, 248, 241, 0.68) 48%,
+            rgba(244, 248, 241, 0.15) 100%
+        ),
+        url("resimler/sahil.png") center / cover no-repeat;
 
     display: flex;
     align-items: center;
@@ -437,7 +446,7 @@ button {
 .hero h2 {
     color: var(--ocean);
 
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: clamp(30px, 4vw, 45px);
 
@@ -554,7 +563,7 @@ button {
 .statistics {
     display: grid;
 
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 16px;
 
@@ -578,6 +587,8 @@ button {
     box-shadow: var(--shadow);
 
     transition: .25s;
+
+    min-width: 0;
 }
 
 .stat-card:hover {
@@ -648,22 +659,25 @@ button {
     align-items: center;
 
     margin-bottom: 20px;
+
+    gap: 15px;
 }
 
-.section-overline {
+.section-overline,
+.eyebrow {
     color: var(--sea);
 
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
 
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 .section-heading h2,
 .data-card h2 {
     color: var(--ocean);
 
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: 25px;
 
@@ -738,7 +752,7 @@ button {
 .number {
     color: #D4E5E0;
 
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: 28px;
     font-weight: 700;
@@ -929,7 +943,7 @@ button {
 }
 
 .tariff-intro h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: 25px;
 
@@ -944,7 +958,7 @@ button {
 .tariff-cards {
     display: grid;
 
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 12px;
 }
@@ -957,6 +971,8 @@ button {
     border-radius: 14px;
 
     padding: 18px;
+
+    min-width: 0;
 }
 
 .tariff-item span {
@@ -1087,7 +1103,7 @@ tbody tr:hover {
 .bottom-grid {
     display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
     gap: 18px;
 
@@ -1167,7 +1183,482 @@ tbody tr:hover {
 }
 
 
-/* 15. ALT BİLGİ */
+/* 15. BİSİKLET KONUM HARİTASI */
+
+.map-section {
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 22px;
+
+    margin-bottom: 28px;
+
+    box-shadow: var(--shadow);
+}
+
+.map-total {
+    background: #E8F5F2;
+
+    padding: 12px 18px;
+
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.map-total span,
+.map-total strong {
+    display: block;
+}
+
+.map-total span {
+    color: #668482;
+    font-size: 11px;
+}
+
+.map-total strong {
+    color: var(--ocean);
+    font-size: 23px;
+}
+
+.bike-map {
+    position: relative;
+
+    height: 440px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #B9E0DF;
+}
+
+.map-water {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            160deg,
+            transparent 0 35px,
+            rgba(255,255,255,.12) 36px 38px
+        );
+}
+
+.map-land {
+    position: absolute;
+
+    width: 85%;
+    height: 130%;
+
+    left: 22%;
+    top: -15%;
+
+    background: #E8E5CE;
+
+    border-radius: 48% 0 0 42%;
+
+    transform: rotate(-8deg);
+}
+
+.map-road {
+    position: absolute;
+
+    height: 7px;
+
+    background: #FFFFFF;
+
+    border: 2px dashed #D2B98B;
+
+    border-radius: 20px;
+
+    z-index: 1;
+}
+
+.road-one {
+    width: 85%;
+    left: 18%;
+    top: 35%;
+    transform: rotate(-12deg);
+}
+
+.road-two {
+    width: 75%;
+    left: 25%;
+    top: 65%;
+    transform: rotate(13deg);
+}
+
+.road-three {
+    width: 65%;
+    left: 42%;
+    top: 48%;
+    transform: rotate(75deg);
+}
+
+.map-label {
+    position: absolute;
+
+    z-index: 2;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.sea-label {
+    left: 5%;
+    top: 45%;
+
+    color: #397F87;
+}
+
+.city-label {
+    right: 10%;
+    bottom: 10%;
+
+    color: #9D9474;
+}
+
+#haritaNoktalari {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+}
+
+.map-marker {
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    background: white;
+
+    border: 2px solid var(--sea-dark);
+
+    border-radius: 14px;
+
+    padding: 9px 12px;
+
+    min-width: 100px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 15px rgba(35, 90, 90, .18);
+}
+
+.map-marker span {
+    display: block;
+
+    color: #718889;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.map-marker strong {
+    display: block;
+
+    color: var(--ocean);
+
+    font-size: 16px;
+
+    margin-top: 3px;
+}
+
+.map-marker::after {
+    content: "🚲";
+
+    display: block;
+
+    font-size: 17px;
+
+    margin-top: 3px;
+}
+
+.map-legend {
+    position: absolute;
+
+    z-index: 4;
+
+    bottom: 12px;
+    left: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    background: rgba(255,255,255,.9);
+
+    padding: 10px 13px;
+
+    border-radius: 10px;
+
+    font-size: 10px;
+
+    color: #587477;
+}
+
+.legend-dot {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--sea-dark);
+
+    border-radius: 50%;
+
+    margin-right: 5px;
+}
+
+.legend-road {
+    display: inline-block;
+
+    width: 18px;
+
+    border-top: 3px dashed #D2B98B;
+
+    margin-right: 5px;
+}
+
+.map-information {
+    display: flex;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+    color: #789092;
+
+    font-size: 11px;
+}
+
+.map-information strong {
+    color: var(--sea-dark);
+}
+
+
+/* 16. MÜŞTERİ GÖRÜNÜMÜ */
+
+.customer-view {
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    min-width: 0;
+}
+
+.customer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 5px;
+}
+
+.customer-header h1 {
+    color: var(--ocean);
+
+    font-family: var(--font-baslik);
+
+    font-size: 30px;
+
+    margin: 8px 0;
+}
+
+.customer-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.customer-hero {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(217,239,235,.96),
+            rgba(131,200,204,.92)
+        );
+
+    color: var(--ocean);
+}
+
+.customer-hero > span {
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.customer-hero h2 {
+    font-family: var(--font-baslik);
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.15;
+
+    margin: 20px 0 12px;
+}
+
+.customer-hero h2 em {
+    font-weight: 500;
+}
+
+.customer-hero p {
+    max-width: 480px;
+
+    line-height: 1.7;
+
+    color: #426D70;
+
+    font-size: 13px;
+}
+
+.customer-section {
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+
+    min-width: 0;
+}
+
+.customer-stations {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.customer-station {
+    background: #F0F8F5;
+
+    border: 1px solid #DFEEEA;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    min-width: 0;
+
+    transition: .2s;
+}
+
+.customer-station:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow);
+}
+
+.customer-station span {
+    display: block;
+
+    color: #718889;
+
+    font-size: 12px;
+}
+
+.customer-station strong {
+    display: block;
+
+    color: var(--ocean);
+
+    font-size: 27px;
+
+    margin-top: 8px;
+}
+
+.customer-station small {
+    display: block;
+
+    color: #789092;
+
+    margin-top: 4px;
+}
+
+.balance-search {
+    max-width: 480px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.balance-search label {
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: var(--ocean);
+}
+
+.balance-search input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #D8E8E3;
+
+    border-radius: 12px;
+
+    font: inherit;
+
+    outline: none;
+
+    background: #FAFBF8;
+}
+
+.balance-search input:focus {
+    border-color: var(--sea-dark);
+
+    box-shadow: 0 0 0 3px rgba(8,126,139,.10);
+}
+
+#musteriBakiyeSonuc {
+    color: var(--ocean);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    min-height: 20px;
+}
+
+#musteriBakiyeSonuc.error {
+    color: #B85B50;
+}
+
+#musteriBakiyeSonuc.success {
+    color: #347C68;
+}
+
+
+/* 17. ALT BİLGİ */
 
 .footer {
     border-top: 1px solid var(--line);
@@ -1190,7 +1681,7 @@ tbody tr:hover {
 .footer p {
     color: var(--text);
 
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-baslik);
 
     font-size: 15px;
 
@@ -1204,7 +1695,7 @@ tbody tr:hover {
 }
 
 
-/* 16. RESPONSIVE TASARIM */
+/* 18. RESPONSIVE TASARIM - TABLET */
 
 @media (max-width: 1150px) {
 
@@ -1213,7 +1704,7 @@ tbody tr:hover {
     }
 
     .statistics {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .hero-decoration {
@@ -1221,7 +1712,12 @@ tbody tr:hover {
         opacity: .7;
     }
 
+    .customer-stations {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
+
 
 @media (max-width: 850px) {
 
@@ -1248,6 +1744,9 @@ tbody tr:hover {
     }
 
 }
+
+
+/* 19. RESPONSIVE TASARIM - TELEFON */
 
 @media (max-width: 600px) {
 
@@ -1382,263 +1881,9 @@ tbody tr:hover {
     }
 
     .station-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-}
-
-
-/* 17. ERİŞİLEBİLİRLİK */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid var(--sun);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
-/* BİSİKLET KONUM HARİTASI */
-
-.map-section {
-    background: white;
-    padding: 28px;
-    border-radius: 22px;
-    margin-bottom: 28px;
-    box-shadow: 0 8px 25px rgba(40, 80, 80, .05);
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
-    gap: 15px;
-}
-
-.section-heading h2 {
-    color: var(--ocean);
-    margin: 6px 0;
-}
-
-.section-heading p {
-    color: #789092;
-    font-size: 13px;
-}
-
-.eyebrow {
-    color: var(--sea-dark);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.map-total {
-    background: #E8F5F2;
-    padding: 12px 18px;
-    border-radius: 13px;
-    text-align: center;
-}
-
-.map-total span,
-.map-total strong {
-    display: block;
-}
-
-.map-total span {
-    color: #668482;
-    font-size: 11px;
-}
-
-.map-total strong {
-    color: var(--ocean);
-    font-size: 23px;
-}
-
-.bike-map {
-    position: relative;
-    height: 440px;
-    overflow: hidden;
-    border-radius: 18px;
-    background: #B9E0DF;
-}
-
-/* Deniz */
-
-.map-water {
-    position: absolute;
-    inset: 0;
-    background:
-        repeating-linear-gradient(
-            160deg,
-            transparent 0 35px,
-            rgba(255,255,255,.12) 36px 38px
-        );
-}
-
-/* Kara alanı */
-
-.map-land {
-    position: absolute;
-    width: 85%;
-    height: 130%;
-    left: 22%;
-    top: -15%;
-    background: #E8E5CE;
-    border-radius: 48% 0 0 42%;
-    transform: rotate(-8deg);
-}
-
-/* Bisiklet yolları */
-
-.map-road {
-    position: absolute;
-    height: 7px;
-    background: #FFFFFF;
-    border: 2px dashed #D2B98B;
-    border-radius: 20px;
-    z-index: 1;
-}
-
-.road-one {
-    width: 85%;
-    left: 18%;
-    top: 35%;
-    transform: rotate(-12deg);
-}
-
-.road-two {
-    width: 75%;
-    left: 25%;
-    top: 65%;
-    transform: rotate(13deg);
-}
-
-.road-three {
-    width: 65%;
-    left: 42%;
-    top: 48%;
-    transform: rotate(75deg);
-}
-
-.map-label {
-    position: absolute;
-    z-index: 2;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.sea-label {
-    left: 5%;
-    top: 45%;
-    color: #397F87;
-}
-
-.city-label {
-    right: 10%;
-    bottom: 10%;
-    color: #9D9474;
-}
-
-/* Harita işaretleri */
-
-#haritaNoktalari {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-}
-
-.map-marker {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    background: white;
-    border: 2px solid var(--sea-dark);
-    border-radius: 14px;
-    padding: 9px 12px;
-    min-width: 100px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(35, 90, 90, .18);
-}
-
-.map-marker span {
-    display: block;
-    color: #718889;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.map-marker strong {
-    display: block;
-    color: var(--ocean);
-    font-size: 16px;
-    margin-top: 3px;
-}
-
-.map-marker::after {
-    content: "🚲";
-    display: block;
-    font-size: 17px;
-    margin-top: 3px;
-}
-
-.map-legend {
-    position: absolute;
-    z-index: 4;
-    bottom: 12px;
-    left: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    background: rgba(255,255,255,.9);
-    padding: 10px 13px;
-    border-radius: 10px;
-    font-size: 10px;
-    color: #587477;
-}
-
-.legend-dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    background: var(--sea-dark);
-    border-radius: 50%;
-    margin-right: 5px;
-}
-
-.legend-road {
-    display: inline-block;
-    width: 18px;
-    border-top: 3px dashed #D2B98B;
-    margin-right: 5px;
-}
-
-.map-information {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
-    color: #789092;
-    font-size: 11px;
-}
-
-.map-information strong {
-    color: var(--sea-dark);
-}
-
-@media (max-width: 600px) {
     .map-section {
         padding: 17px;
     }
@@ -1659,157 +1904,19 @@ select:focus-visible {
     .map-marker strong {
         font-size: 13px;
     }
-}/* =====================================
-   MÜŞTERİ GÖRÜNÜMÜ
-===================================== */
 
-[hidden] {
-    display: none !important;
-}
-
-.customer-view {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.customer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 5px;
-}
-
-.customer-header h1 {
-    color: var(--ocean);
-    margin: 8px 0;
-}
-
-.customer-header p {
-    color: #789092;
-}
-
-.customer-hero {
-    padding: 45px;
-    border-radius: 25px;
-    background: linear-gradient(110deg, #D9EFEB, #83C8CC);
-    color: var(--ocean);
-}
-
-.customer-hero > span {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.customer-hero h2 {
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-    margin: 20px 0 12px;
-}
-
-.customer-hero h2 em {
-    font-family: var(--font-baslik);
-    font-weight: 500;
-}
-
-.customer-hero p {
-    max-width: 480px;
-    line-height: 1.7;
-    color: #426D70;
-}
-
-.customer-section {
-    background: white;
-    padding: 28px;
-    border-radius: 22px;
-    box-shadow: 0 8px 25px rgba(40, 80, 80, .05);
-}
-
-.customer-stations {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.customer-station {
-    background: #F0F8F5;
-    border: 1px solid #DFEEEA;
-    border-radius: 16px;
-    padding: 20px;
-}
-
-.customer-station span {
-    display: block;
-    color: #718889;
-    font-size: 12px;
-}
-
-.customer-station strong {
-    display: block;
-    color: var(--ocean);
-    font-size: 27px;
-    margin-top: 8px;
-}
-
-.customer-station small {
-    display: block;
-    color: #789092;
-    margin-top: 4px;
-}
-
-.balance-search {
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.balance-search label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ocean);
-}
-
-.balance-search input {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #D8E8E3;
-    border-radius: 12px;
-    font: inherit;
-    outline: none;
-}
-
-.balance-search input:focus {
-    border-color: var(--sea-dark);
-}
-
-#musteriBakiyeSonuc {
-    color: var(--ocean);
-    font-size: 14px;
-    line-height: 1.7;
-    min-height: 20px;
-}
-
-#musteriBakiyeSonuc.error {
-    color: #B85B50;
-}
-
-#musteriBakiyeSonuc.success {
-    color: #347C68;
-}
-
-@media (max-width: 900px) {
-    .customer-stations {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .map-legend {
+        gap: 7px;
+        font-size: 9px;
     }
-}
 
-@media (max-width: 600px) {
     .customer-header {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .customer-header h1 {
+        font-size: 25px;
     }
 
     .customer-hero {
@@ -1828,4 +1935,38 @@ select:focus-visible {
     .customer-station {
         padding: 14px;
     }
+
+    .customer-station strong {
+        font-size: 23px;
+    }
+
+    .customer-section .tariff-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* 20. ERİŞİLEBİLİRLİK */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
 }

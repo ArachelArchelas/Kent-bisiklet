@@ -1,6 +1,6 @@
 
 /* =========================================
-  Kent Bisiklet Kiralama Yönetim Sistemi
+   KENT BİSİKLET KİRALAMA YÖNETİM SİSTEMİ
 ========================================= */
 
 
@@ -48,27 +48,36 @@ const S = {
 
 /* 3. YARDIMCI FONKSİYONLAR */
 
+// HTML elemanını ID üzerinden bulur.
 const $ = id => document.getElementById(id);
 
 
 // Para değerlerini iki ondalık basamağa yuvarlar.
 function yuvarla(sayi) {
-    return Math.round((sayi + Number.EPSILON) * 100) / 100;
+
+    return Math.round(
+        (sayi + Number.EPSILON) * 100
+    ) / 100;
+
 }
 
 
 // TL biçiminde gösterim yapar.
 function para(sayi) {
+
     return yuvarla(sayi).toLocaleString("tr-TR", {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2
     }) + " TL";
+
 }
 
 
 // Kartın sistemde kayıtlı olup olmadığını kontrol eder.
 function kartVar(kart) {
+
     return Object.hasOwn(S.kartlar, kart);
+
 }
 
 
@@ -129,6 +138,8 @@ function verileriYukle() {
 
         if (!kayit || typeof kayit !== "object") return;
 
+
+        // Kart bakiyelerini yükle.
         if (
             kayit.kartlar &&
             typeof kayit.kartlar === "object" &&
@@ -152,11 +163,13 @@ function verileriYukle() {
         }
 
 
+        // Kart borçlarını yükle.
         if (kayit.borc && typeof kayit.borc === "object") {
 
             for (const [kart, borc] of Object.entries(kayit.borc)) {
 
                 if (
+                    kartVar(kart) &&
                     Number.isFinite(borc) &&
                     borc > 0
                 ) {
@@ -170,6 +183,7 @@ function verileriYukle() {
         }
 
 
+        // Aktif kiralamaları yükle.
         if (kayit.aktif && typeof kayit.aktif === "object") {
 
             for (const [kart, bilgi] of Object.entries(kayit.aktif)) {
@@ -192,6 +206,7 @@ function verileriYukle() {
         }
 
 
+        // İstasyonlardaki bisiklet sayılarını yükle.
         if (kayit.ist && typeof kayit.ist === "object") {
 
             for (let i = 1; i <= ISTASYON_SAYISI; i++) {
@@ -800,15 +815,62 @@ function renderIstasyonlar() {
 }
 
 
-/* 13. TÜM EKRANI GÜNCELLEME */
+/* 13. HARİTA OLUŞTURMA */
 
-function render() {
-    renderAktif();
-    renderKartlar();
-    renderIstasyonlar();
-    renderHarita();
-    renderMusteriIstasyonlari();
-}/* 13.1 MÜŞTERİ İSTASYONLARINI GÖSTERME */
+function renderHarita() {
+
+    const alan = $("haritaNoktalari");
+
+    if (!alan) return;
+
+    alan.replaceChildren();
+
+
+    const konumlar = [
+        { id: 1, x: 30, y: 20 },
+        { id: 2, x: 55, y: 17 },
+        { id: 3, x: 78, y: 30 },
+        { id: 4, x: 42, y: 42 },
+        { id: 5, x: 68, y: 53 },
+        { id: 6, x: 88, y: 65 },
+        { id: 7, x: 35, y: 75 },
+        { id: 8, x: 65, y: 83 }
+    ];
+
+
+    konumlar.forEach(konum => {
+
+        const nokta = document.createElement("div");
+
+        nokta.className = "map-marker";
+
+        nokta.style.left = konum.x + "%";
+
+        nokta.style.top = konum.y + "%";
+
+
+        const baslik = document.createElement("span");
+
+        baslik.textContent = "İstasyon " + konum.id;
+
+
+        const sayi = document.createElement("strong");
+
+        sayi.textContent = S.ist[konum.id] + " bisiklet";
+
+
+        nokta.appendChild(baslik);
+
+        nokta.appendChild(sayi);
+
+        alan.appendChild(nokta);
+
+    });
+
+}
+
+
+/* 14. MÜŞTERİ İSTASYONLARINI GÖSTERME */
 
 function renderMusteriIstasyonlari() {
 
@@ -818,30 +880,44 @@ function renderMusteriIstasyonlari() {
 
     alan.replaceChildren();
 
+
     for (let i = 1; i <= ISTASYON_SAYISI; i++) {
 
         const kutu = document.createElement("div");
+
         kutu.className = "customer-station";
 
+
         const baslik = document.createElement("span");
+
         baslik.textContent = "📍 İstasyon " + i;
 
+
         const sayi = document.createElement("strong");
+
         sayi.textContent = S.ist[i];
 
+
         const aciklama = document.createElement("small");
+
         aciklama.textContent = "Boş bisiklet";
 
+
         kutu.appendChild(baslik);
+
         kutu.appendChild(sayi);
+
         kutu.appendChild(aciklama);
 
+
         alan.appendChild(kutu);
+
     }
+
 }
 
 
-/* 13.2 MÜŞTERİ BAKİYE SORGULAMA */
+/* 15. MÜŞTERİ BAKİYE SORGULAMA */
 
 function musteriBakiyeSorgula() {
 
@@ -851,16 +927,22 @@ function musteriBakiyeSorgula() {
 
     sonuc.className = "";
 
+
     if (!kartVar(kart)) {
 
         sonuc.textContent = "Bu kart numarası sistemde bulunamadı.";
+
         sonuc.className = "error";
 
         return;
+
     }
 
+
     const bakiye = S.kartlar[kart];
+
     const borc = S.borc[kart] || 0;
+
 
     sonuc.className = "success";
 
@@ -870,38 +952,133 @@ function musteriBakiyeSorgula() {
         (S.aktif[kart]
             ? " | Bisikletiniz şu anda kullanımda."
             : " | Kartınızda aktif kiralama bulunmuyor.");
+
 }
 
 
-/* 13.3 GÖRÜNÜMLER ARASI GEÇİŞ */
+/* 16. TÜM EKRANI GÜNCELLEME */
+
+function render() {
+
+    renderAktif();
+
+    renderKartlar();
+
+    renderIstasyonlar();
+
+    renderHarita();
+
+    renderMusteriIstasyonlari();
+
+}
+
+
+/* 17. GÖRÜNÜMLER ARASI GEÇİŞ */
 
 function musteriGorunumunuAc() {
 
     $("yonetimGorunumu").hidden = true;
+
     $("musteriGorunumu").hidden = false;
 
+
     renderMusteriIstasyonlari();
+
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 
 function yonetimGorunumunuAc() {
 
     $("musteriGorunumu").hidden = true;
+
     $("yonetimGorunumu").hidden = false;
+
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 
-/* 14. İSTASYON SEÇENEKLERİNİ OLUŞTURMA */
+/* 18. MENÜ BAĞLANTILARI */
+
+function menuBaglantilariniHazirla() {
+
+    const baglantilar = document.querySelectorAll(".navigation a");
+
+
+    baglantilar.forEach(link => {
+
+        link.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+
+            const hedef = this.getAttribute("href");
+
+
+            // Müşteri görünümünü aç.
+            if (hedef === "#musteri") {
+
+                musteriGorunumunuAc();
+
+            } else {
+
+                // Yönetim görünümünü aç.
+                yonetimGorunumunuAc();
+
+
+                // Tıklanan menü bağlantısını aktif yap.
+                if (hedef === "#dashboard") {
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                } else {
+
+                    const bolum = document.querySelector(hedef);
+
+                    if (bolum) {
+
+                        bolum.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+
+                    }
+
+                }
+
+            }
+
+
+            // Menüde aktif bağlantıyı güncelle.
+            baglantilar.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+}
+
+
+/* 19. İSTASYON SEÇENEKLERİNİ OLUŞTURMA */
 
 function istasyonlariHazirla() {
 
@@ -929,96 +1106,44 @@ function istasyonlariHazirla() {
 }
 
 
-/* 15. BUTONLARI SİSTEME BAĞLAMA */
+/* 20. BUTONLARI SİSTEME BAĞLAMA */
 
-$("b1").addEventListener("click", baslat);
+function butonlariHazirla() {
 
-$("b2").addEventListener("click", teslim);
+    $("b1").addEventListener("click", baslat);
 
-$("b3").addEventListener("click", yukle);
+    $("b2").addEventListener("click", teslim);
 
-$("b4").addEventListener("click", yeniKart);
-/* 15.1 MÜŞTERİ EKRANI BUTONLARI */
+    $("b3").addEventListener("click", yukle);
 
-$("musteriSorgula").addEventListener(
-    "click",
-    musteriBakiyeSorgula
-);
+    $("b4").addEventListener("click", yeniKart);
 
 
-/* 15.2 SOL MENÜDEN GÖRÜNÜM DEĞİŞTİRME */
+    $("musteriSorgula").addEventListener(
+        "click",
+        musteriBakiyeSorgula
+    );
 
-document.querySelectorAll(".navigation a").forEach(link => {
+}
 
-    link.addEventListener("click", function (event) {
 
-        if (this.getAttribute("href") === "#musteri") {
-
-            event.preventDefault();
-
-            musteriGorunumunuAc();
-
-        } else {
-
-            yonetimGorunumunuAc();
-
-        }
-
-    });
-
-});
-
-/* 16. SİSTEMİ BAŞLATMA */
+/* 21. SİSTEMİ BAŞLATMA */
 
 verileriYukle();
 
 istasyonlariHazirla();
 
+butonlariHazirla();
+
+menuBaglantilariniHazirla();
+
 render();
 
 
-/* Aktif kiralamaların süresi 15 saniyede bir güncellenir. */
+/* 22. AKTİF KİRALAMALARI 15 SANİYEDE BİR GÜNCELLE */
 
 setInterval(() => {
 
     renderAktif();
 
 }, 15000);
-function renderHarita() {
-
-    const alan = document.getElementById("haritaNoktalari");
-
-    if (!alan) return;
-
-    alan.innerHTML = "";
-
-    // Haritadaki istasyonların konumları
-    const konumlar = [
-        { id: 1, x: 30, y: 20 },
-        { id: 2, x: 55, y: 17 },
-        { id: 3, x: 78, y: 30 },
-        { id: 4, x: 42, y: 42 },
-        { id: 5, x: 68, y: 53 },
-        { id: 6, x: 88, y: 65 },
-        { id: 7, x: 35, y: 75 },
-        { id: 8, x: 65, y: 83 }
-    ];
-
-    konumlar.forEach(konum => {
-
-        const nokta = document.createElement("div");
-
-        nokta.className = "map-marker";
-
-        nokta.style.left = konum.x + "%";
-        nokta.style.top = konum.y + "%";
-
-        nokta.innerHTML = `
-            <span>İstasyon ${konum.id}</span>
-            <strong>${S.ist[konum.id] ?? 0} bisiklet</strong>
-        `;
-
-        alan.appendChild(nokta);
-
-    });
-}
