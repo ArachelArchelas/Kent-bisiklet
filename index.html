@@ -1,0 +1,569 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087E8B">
+
+    <title>Coastline | Kent Bisiklet Yönetimi</title>
+
+    <meta name="description" content="Kent bisiklet kiralama ve istasyon yönetim sistemi.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="stil.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SOL MENÜ -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">🌊</div>
+
+            <div class="brand-text">
+                <strong>COASTLINE</strong>
+                <span>KENT BİSİKLET</span>
+            </div>
+        </a>
+
+        <div class="sidebar-label">YÖNETİM</div>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-item active">
+                <span>⌂</span>
+                Genel Bakış
+            </a>
+
+            <a href="#kiralama" class="nav-item">
+                <span>🚲</span>
+                Kiralama İşlemleri
+            </a>
+
+            <a href="#aktif" class="nav-item">
+                <span>◷</span>
+                Aktif Kiralamalar
+            </a>
+
+            <a href="#kartlar" class="nav-item">
+                <span>▣</span>
+                Kart Yönetimi
+            </a>
+
+            <a href="#istasyonlar" class="nav-item">
+                <span>⌖</span>
+                İstasyonlar
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="weather-card">
+                <span class="weather-icon">☀️</span>
+                <div>
+                    <strong>Sahil modu</strong>
+                    <small>Şehrinle hareket et.</small>
+                </div>
+            </div>
+
+            <div class="operator">
+                <div class="operator-avatar">O</div>
+
+                <div>
+                    <strong>Okan Bey</strong>
+                    <small>İstasyon Sorumlusu</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content" id="dashboard">
+
+        <!-- ÜST BAŞLIK -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">COASTLINE / YÖNETİM</span>
+                <h1>Günaydın, Okan Bey! ☀️</h1>
+                <p>Bisiklet istasyonlarının bugünkü durumuna göz atın.</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Sistem aktif
+            </div>
+
+        </header>
+
+
+        <!-- KARŞILAMA ALANI -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">🌴 ŞEHRİN KIYI HATTI</span>
+
+                <h2>
+                    Şehrin ritmini<br>
+                    <em>pedallarla yakala.</em>
+                </h2>
+
+                <p>
+                    Kentin sekiz bisiklet istasyonunu tek merkezden
+                    yönetin. Kiralama, teslim ve bakiye işlemleri
+                    artık çok daha kolay.
+                </p>
+
+                <a href="#kiralama" class="hero-button">
+                    Yeni kiralama başlat →
+                </a>
+
+            </div>
+
+            <div class="hero-decoration">
+                <span class="sun"></span>
+                <span class="wave wave-one"></span>
+                <span class="wave wave-two"></span>
+                <div class="hero-bike">🚲</div>
+            </div>
+
+        </section>
+
+
+        <!-- İSTATİSTİKLER -->
+        <section class="statistics">
+
+            <article class="stat-card">
+                <div class="stat-icon turquoise">🚲</div>
+                <div>
+                    <span>Toplam bisiklet</span>
+                    <strong>150</strong>
+                    <small>8 istasyonda kayıtlı</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon blue">⌖</div>
+                <div>
+                    <span>İstasyon sayısı</span>
+                    <strong>08</strong>
+                    <small>Şehir genelinde</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <span>Aktif kiralama</span>
+                    <strong id="aktifSayi">0</strong>
+                    <small>Şu anda kullanımda</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <span>Boştaki bisiklet</span>
+                    <strong id="toplam">150</strong>
+                    <small>İstasyonlardaki bisikletler</small>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- İŞLEM ALANLARI -->
+        <section class="section-heading" id="kiralama">
+
+            <div>
+                <span class="section-overline">GÜNLÜK İŞLEMLER</span>
+                <h2>Bisiklet işlemleri</h2>
+                <p>İstasyon görevlisi işlem paneli.</p>
+            </div>
+
+            <span class="section-decoration">🐚</span>
+
+        </section>
+
+
+        <section class="operation-grid">
+
+            <!-- KİRALAMA BAŞLAT -->
+            <article class="operation-card">
+
+                <div class="operation-heading">
+                    <div class="operation-icon">🚲</div>
+                    <span class="number">01</span>
+                </div>
+
+                <h3>Bisiklet kirala</h3>
+
+                <p>
+                    Kullanıcının kart bilgilerini girerek
+                    yeni bir kiralama işlemi başlatın.
+                </p>
+
+                <label for="k1">Kart numarası</label>
+                <input
+                    id="k1"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="Örn. 5501"
+                    autocomplete="off"
+                >
+
+                <label for="i1">Alınacak istasyon</label>
+                <select id="i1"></select>
+
+                <button id="b1" class="primary-button">
+                    Kiralamayı başlat →
+                </button>
+
+                <small class="card-note">
+                    Minimum bakiye: 20 TL
+                </small>
+
+            </article>
+
+
+            <!-- TESLİM -->
+            <article class="operation-card">
+
+                <div class="operation-heading">
+                    <div class="operation-icon">🏖️</div>
+                    <span class="number">02</span>
+                </div>
+
+                <h3>Bisiklet teslim al</h3>
+
+                <p>
+                    Bisikleti teslim alın ve kullanım
+                    süresine göre ücreti hesaplayın.
+                </p>
+
+                <label for="k2">Kart numarası</label>
+                <input
+                    id="k2"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="Örn. 5501"
+                    autocomplete="off"
+                >
+
+                <label for="i2">Teslim istasyonu</label>
+                <select id="i2"></select>
+
+                <label for="s2">Kiralama süresi (dakika)</label>
+                <input
+                    id="s2"
+                    type="number"
+                    min="0"
+                    placeholder="Otomatik hesaplanır"
+                >
+
+                <small class="card-note">
+                    Boş bırakırsanız gerçek süre kullanılır.
+                </small>
+
+                <button id="b2" class="secondary-button">
+                    Teslim işlemini tamamla →
+                </button>
+
+            </article>
+
+
+            <!-- BAKİYE -->
+            <article class="operation-card">
+
+                <div class="operation-heading">
+                    <div class="operation-icon">💳</div>
+                    <span class="number">03</span>
+                </div>
+
+                <h3>Karta bakiye yükle</h3>
+
+                <p>
+                    Kullanıcının bisiklet kartına
+                    yeni bakiye ekleyin.
+                </p>
+
+                <label for="k3">Kart numarası</label>
+                <input
+                    id="k3"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="Örn. 5501"
+                    autocomplete="off"
+                >
+
+                <label for="m3">Yüklenecek tutar (TL)</label>
+                <input
+                    id="m3"
+                    type="number"
+                    min="1"
+                    step="0.01"
+                    placeholder="Örn. 50"
+                >
+
+                <button id="b3" class="primary-button">
+                    Bakiye yükle +
+                </button>
+
+                <small class="card-note">
+                    Önce varsa kart borcu tahsil edilir.
+                </small>
+
+            </article>
+
+
+            <!-- YENİ KART -->
+            <article class="operation-card">
+
+                <div class="operation-heading">
+                    <div class="operation-icon">✨</div>
+                    <span class="number">04</span>
+                </div>
+
+                <h3>Yeni kart oluştur</h3>
+
+                <p>
+                    Sisteme yeni bir kullanıcı kartı
+                    kaydedin.
+                </p>
+
+                <label for="k4">Yeni kart numarası</label>
+                <input
+                    id="k4"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="4-10 haneli kart numarası"
+                    autocomplete="off"
+                >
+
+                <label for="m4">Başlangıç bakiyesi (TL)</label>
+                <input
+                    id="m4"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Örn. 50"
+                >
+
+                <button id="b4" class="secondary-button">
+                    Yeni kartı kaydet +
+                </button>
+
+                <small class="card-note">
+                    İsteğe bağlı başlangıç bakiyesi.
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- BİLDİRİM ALANI -->
+        <div id="msg" role="status" aria-live="polite"></div>
+
+
+        <!-- TARİFE -->
+        <section class="tariff-section">
+
+            <div class="tariff-intro">
+
+                <span class="section-overline">COASTLINE ÜCRETLENDİRME</span>
+
+                <h2>Basit, şeffaf, sahil gibi ferah.</h2>
+
+                <p>
+                    Bisiklet kiralama ücretleri kullanım
+                    süresine göre otomatik hesaplanır.
+                </p>
+
+            </div>
+
+            <div class="tariff-cards">
+
+                <div class="tariff-item">
+                    <span>İlk 30 dakika</span>
+                    <strong>15 TL</strong>
+                </div>
+
+                <div class="tariff-item">
+                    <span>Sonraki her 15 dakika</span>
+                    <strong>7 TL</strong>
+                </div>
+
+                <div class="tariff-item highlight">
+                    <span>Minimum kart bakiyesi</span>
+                    <strong>20 TL</strong>
+                </div>
+
+            </div>
+
+            <div class="example-box">
+                <span>🧮</span>
+                <div>
+                    <strong>Ücret hesaplama örneği</strong>
+                    <p>
+                        70 dakikalık kullanım:
+                        15 TL + (3 × 7 TL) =
+                        <b>36 TL</b>
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- AKTİF KİRALAMALAR -->
+        <section class="data-section" id="aktif-bolum">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-overline">CANLI TAKİP</span>
+                    <h2>Aktif kiralamalar</h2>
+                    <p>Şu anda kullanımda olan bisikletler.</p>
+                </div>
+
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    Canlı liste
+                </span>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kart numarası</th>
+                            <th>Alınan istasyon</th>
+                            <th>Başlangıç saati</th>
+                            <th>Geçen süre</th>
+                            <th>Tahmini ücret</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="aktif">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALT BÖLÜM -->
+        <section class="bottom-grid">
+
+            <!-- KARTLAR -->
+            <article class="data-card" id="kart-bolum"></article>
+
+                <div class="data-card-heading">
+
+                    <div>
+                        <span class="section-overline">KULLANICI HESAPLARI</span>
+                        <h2>Kart bakiyeleri</h2>
+                    </div>
+
+                    <span class="data-icon">💳</span>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Kart</th>
+                                <th>Bakiye</th>
+                                <th>Borç</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="kartlar">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <!-- İSTASYONLAR -->
+            <article class="data-card" id="istasyonlar">
+
+                <div class="data-card-heading">
+
+                    <div>
+                        <span class="section-overline">ŞEHİR GENELİ</span>
+                        <h2>Bisiklet istasyonları</h2>
+                    </div>
+
+                    <span class="data-icon">📍</span>
+
+                </div>
+
+                <div class="station-description">
+                    Her istasyondaki mevcut bisiklet sayısı.
+                </div>
+
+                <div class="station-grid" id="ist">
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-brand">
+                🌊 COASTLINE
+            </div>
+
+            <p>
+                Daha temiz bir şehir, daha özgür bir yolculuk.
+            </p>
+
+            <span>
+                Kent Bisiklet Yönetim Sistemi · Belediye Bisiklet Birimi
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```
